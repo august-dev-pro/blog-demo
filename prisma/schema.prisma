@@ -1,0 +1,61 @@
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+/**
+ * Enumération des rôles
+ */
+enum Role {
+  USER
+  ADMIN
+  SUPER_ADMIN
+}
+
+/**
+ * Modèle user
+ */
+model user {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  email String
+  password String
+  username String
+  isActive Boolean
+  role     Role     @default(USER)
+}
+
+/**
+ * Modèle post
+ */
+model post {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  title String
+  content String
+  published Boolean
+  authorId String
+}
+
+/**
+ * Modèle comment
+ */
+model comment {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  content String
+  postId String
+  authorId String
+}
+
